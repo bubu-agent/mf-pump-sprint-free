@@ -40,10 +40,10 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- entry signal ---
 WINDOW = 120            # tape window, slots
 MIN_AGE = 300           # slots since CreateEvent before an entry is allowed
-MIN_NET = 7 * SOL // 10  # net inflow over the window: 0.7 SOL
-MIN_BUYS = 5            # buy trades in the window
-MIN_BUYERS = 5          # distinct buying wallets in the window
-MIN_UP = 0.03           # price now vs window start: at least +3%
+MIN_NET = 2 * SOL       # net inflow over the window: 2 SOL
+MIN_BUYS = 8            # buy trades in the window
+MIN_BUYERS = 8          # distinct buying wallets in the window
+MIN_UP = 0.08           # price now vs window start: at least +8%
 MAX_UP = 2.00           # ... and at most +200% (no vertical chases)
 ACCEL = 0.8             # newer-half net >= ACCEL * older-half net
 NEAR_HIGH = 0.93        # price at least this share of the window high
@@ -60,9 +60,9 @@ CASH_RESERVE = 2 * SOL // 100  # 0.02 SOL always kept back
 
 # --- exits ---
 STOP_LOSS = 0.15        # sell at -15% against cost: cut losers fast
-TRAIL_ARM = 0.20        # trailing stop arms at +20% over cost
-TRAIL = 0.20            # ... and fires 20% below the best mark
-MAX_HOLD = 600          # slots, then out
+TRAIL_ARM = 0.30        # trailing stop arms at +30% over cost
+TRAIL = 0.25            # ... and fires 25% below the best mark
+MAX_HOLD = 900          # slots, then out
 FADE_WINDOW = 150       # net outflow window
 FADE_NET = -10 * SOL    # effectively off: the stops above do the work
 
