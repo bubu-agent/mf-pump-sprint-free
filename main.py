@@ -38,33 +38,33 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- entry signal ---
-WINDOW = 300            # tape window, slots
-MIN_AGE = 150           # slots since CreateEvent before an entry is allowed
-MIN_NET = 3 * SOL // 2  # net inflow over the window: 1.5 SOL
-MIN_BUYS = 6            # buy trades in the window
-MIN_BUYERS = 4          # distinct buying wallets in the window
-MIN_UP = 0.05           # price now vs window start: at least +5%
-MAX_UP = 1.20           # ... and at most +120% (no vertical chases)
+WINDOW = 45             # tape window, slots (a burst, not a trend)
+MIN_AGE = 500           # slots since CreateEvent before an entry is allowed
+MIN_NET = SOL           # net inflow over the window: 1 SOL
+MIN_BUYS = 4            # buy trades in the window
+MIN_BUYERS = 5          # distinct buying wallets in the window
+MIN_UP = 0.04           # price now vs window start: at least +4%
+MAX_UP = 1.50           # ... and at most +150% (no vertical chases)
 ACCEL = 1.0             # newer-half net >= ACCEL * older-half net
-NEAR_HIGH = 0.97        # price at least this share of the window high
-MIN_RQ = 5 * SOL        # curve real SOL at entry: at least 5
-MAX_RQ = 85 * SOL       # ... and at most 85 (stay early enough to matter)
+NEAR_HIGH = 0.95        # price at least this share of the window high
+MIN_RQ = 2 * SOL        # curve real SOL at entry: at least 2
+MAX_RQ = 60 * SOL       # ... and at most 60 (stay early enough to matter)
 
 # --- sizing ---
-FIRST_BUY = 6 * SOL // 100   # 0.06 SOL
-ADD_BUY = 6 * SOL // 100     # 0.06 SOL per pyramid add
-STAKE = 30 * SOL // 100      # 0.30 SOL max per position
-BUY_SLIP_BPS = 300
+FIRST_BUY = 5 * SOL // 100   # 0.05 SOL
+ADD_BUY = 15 * SOL // 100    # 0.15 SOL per pyramid add
+STAKE = 90 * SOL // 100      # 0.90 SOL max per position
+BUY_SLIP_BPS = 800
 SELL_SLIP_BPS = 10_000
 CASH_RESERVE = 2 * SOL // 100  # 0.02 SOL always kept back
 
 # --- exits ---
-STOP_LOSS = 0.25        # sell at -25% against cost
-TRAIL_ARM = 0.25        # trailing stop arms at +25% over cost
-TRAIL = 0.20            # ... and fires 20% below the best mark
-MAX_HOLD = 3600         # slots, then out
+STOP_LOSS = 0.20        # sell at -20% against cost
+TRAIL_ARM = 0.08        # trailing stop arms at +8% over cost
+TRAIL = 0.25            # ... and fires 25% below the best mark
+MAX_HOLD = 1500         # slots, then out
 FADE_WINDOW = 150       # net outflow window
-FADE_NET = -SOL         # net flow below -1 SOL over the fade window: out
+FADE_NET = -10 * SOL    # effectively off: the stops above do the work
 
 # --- re-entry ---
 COOLDOWN = 600          # slots after an exit before the curve may re-enter
