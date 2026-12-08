@@ -40,9 +40,9 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- entry signal ---
 WINDOW = 120            # tape window, slots
 MIN_AGE = 300           # slots since CreateEvent before an entry is allowed
-MIN_NET = 3 * SOL       # net inflow over the window: 3 SOL
+MIN_NET = 2 * SOL       # net inflow over the window: 2 SOL
 MIN_BUYS = 8            # buy trades in the window
-MIN_BUYERS = 10         # distinct buying wallets in the window
+MIN_BUYERS = 8          # distinct buying wallets in the window
 MIN_UP = 0.08           # price now vs window start: at least +8%
 MAX_UP = 2.00           # ... and at most +200% (no vertical chases)
 ACCEL = 0.8             # newer-half net >= ACCEL * older-half net
@@ -51,9 +51,9 @@ MIN_RQ = 3 * SOL        # curve real SOL at entry: at least 3
 MAX_RQ = 70 * SOL       # ... and at most 70 (stay early enough to matter)
 
 # --- sizing ---
-FIRST_BUY = 5 * SOL // 100   # 0.05 SOL — small: most curves die, size is survival
-ADD_BUY = 5 * SOL // 100     # 0.05 SOL, at most one add
-STAKE = 10 * SOL // 100      # 0.10 SOL max per position
+FIRST_BUY = 3 * SOL // 100   # 0.03 SOL — small: most curves die, size is survival
+ADD_BUY = 3 * SOL // 100     # 0.03 SOL, at most one add
+STAKE = 6 * SOL // 100       # 0.06 SOL max per position
 BUY_SLIP_BPS = 500
 SELL_SLIP_BPS = 10_000
 CASH_RESERVE = 2 * SOL // 100  # 0.02 SOL always kept back
